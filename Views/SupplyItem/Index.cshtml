@@ -1,0 +1,132 @@
+﻿@* ============================================================
+   FILE: Views/SupplyItem/Index.cshtml (UPDATED)
+   ============================================================ *@
+@model List<ProjectApplication.Integration.Entities.SupplyItem>
+@{
+    ViewData["Title"] = "Supply Items (Reqres API)";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1">Medical Supply Inventory</h4>
+        <small class="text-muted">Using Reqres API - GET, POST, PUT, PATCH, DELETE</small>
+    </div>
+    <a asp-controller="SupplyItem" asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Add Supply Item (POST)
+    </a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h6>Total Items</h6>
+                <h3 class="fw-bold">@ViewBag.TotalSupplies</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-danger text-white">
+            <div class="card-body text-center">
+                <h6>Low Stock</h6>
+                <h3 class="fw-bold">@ViewBag.LowStock</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark">
+            <div class="card-body text-center">
+                <h6>Expiring Soon</h6>
+                <h3 class="fw-bold">@ViewBag.ExpiringSoon</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Reorder</th>
+                    <th>Expiration</th>
+                    <th>Supplier</th>
+                    <th>Status</th>
+                    <th style="width: 280px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        var isLow = item.Quantity < item.ReorderLevel;
+                        var isExp = item.ExpirationDate <= DateTime.Now.AddDays(30);
+                        <tr>
+                            <td>@item.Id</td>
+                            <td><strong>@item.Name</strong></td>
+                            <td><span class="badge bg-secondary">@item.Category</span></td>
+                            <td>@item.Quantity</td>
+                            <td>@item.ReorderLevel</td>
+                            <td>@item.ExpirationDate.ToString("yyyy-MM-dd")</td>
+                            <td>@item.Supplier</td>
+                            <td>
+                                @if (isLow)
+                                {
+                                    <span class="badge bg-danger">Low</span>
+                                }
+                                else if (isExp)
+                                {
+                                    <span class="badge bg-warning text-dark">Expiring</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">OK</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-controller="SupplyItem" asp-action="Edit" asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-warning" title="PUT">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </a>
+                                <a asp-controller="SupplyItem" asp-action="Patch" asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-info" title="PATCH">
+                                    <i class="bi bi-patch-check"></i> Patch
+                                </a>
+                                <a asp-controller="SupplyItem" asp-action="Delete" asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-danger" title="DELETE">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">No supply items found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header bg-dark text-white">
+        <i class="bi bi-info-circle"></i> HTTP Methods Used for Supply Items
+    </div>
+    <div class="card-body">
+        <table class="table table-sm mb-0">
+            <tr><td><span class="badge bg-success">GET</span></td><td>Index Page</td><td>Fetch all supply items</td></tr>
+            <tr><td><span class="badge bg-primary">POST</span></td><td>Add Supply Item</td><td>Create new item via /api/unknown</td></tr>
+            <tr><td><span class="badge bg-warning text-dark">PUT</span></td><td>Edit Button</td><td>Full update via /api/unknown/{id}</td></tr>
+            <tr><td><span class="badge bg-info">PATCH</span></td><td>Patch Button</td><td>Update quantity only via /api/unknown/{id}</td></tr>
+            <tr><td><span class="badge bg-danger">DELETE</span></td><td>Delete Button</td><td>Delete via /api/unknown/{id}</td></tr>
+        </table>
+    </div>
+</div>

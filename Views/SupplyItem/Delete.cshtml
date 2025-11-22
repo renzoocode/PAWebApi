@@ -1,0 +1,34 @@
+﻿@* ============================================================
+   FILE: Views/SupplyItem/Delete.cshtml (UPDATED)
+   ============================================================ *@
+@model ProjectApplication.Integration.Entities.SupplyItem
+@{
+    ViewData["Title"] = "Delete Supply Item";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-trash"></i> Delete Supply Item</h5>
+                <small>DELETE /api/unknown/@Model.Id</small>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to delete this item?</p>
+                <ul class="list-group mb-3">
+                    <li class="list-group-item"><strong>ID:</strong> @Model.Id</li>
+                    <li class="list-group-item"><strong>Name:</strong> @Model.Name</li>
+                    <li class="list-group-item"><strong>Category:</strong> @Model.Category</li>
+                    <li class="list-group-item"><strong>Quantity:</strong> @Model.Quantity</li>
+                    <li class="list-group-item"><strong>Expiration:</strong> @Model.ExpirationDate.ToString("yyyy-MM-dd")</li>
+                </ul>
+                <form method="post">
+                    <button class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Delete (DELETE)
+                    </button>
+                    <a asp-controller="SupplyItem" asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,122 @@
+﻿@* ============================================================
+   FILE: Views/Home/Index.cshtml
+   Create folder "Home" inside Views, then add this file
+   ============================================================ *@
+@model List<ProjectApplication.Integration.Entities.SupplyItem>
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-1">Total Supplies</h6>
+                        <h2 class="fw-bold mb-0">@ViewBag.TotalSupplies</h2>
+                    </div>
+                    <i class="bi bi-box-seam fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-danger text-white shadow">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-1">Low Stock</h6>
+                        <h2 class="fw-bold mb-0">@ViewBag.LowStock</h2>
+                    </div>
+                    <i class="bi bi-exclamation-triangle fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark shadow">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-1">Expiring Soon</h6>
+                        <h2 class="fw-bold mb-0">@ViewBag.ExpiringSoon</h2>
+                    </div>
+                    <i class="bi bi-calendar-x fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Recent Supply Items</h5>
+                <a href="/SupplyItem" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null)
+                        {
+                            @foreach (var item in Model.Take(5))
+                            {
+                                var isLowStock = item.Quantity < item.ReorderLevel;
+                                var isExpiring = item.ExpirationDate <= DateTime.Now.AddDays(30);
+                                <tr>
+                                    <td>@item.Name</td>
+                                    <td><span class="badge bg-secondary">@item.Category</span></td>
+                                    <td>@item.Quantity</td>
+                                    <td>
+                                        @if (isLowStock)
+                                        {
+                                            <span class="badge bg-danger">Low Stock</span>
+                                        }
+                                        else if (isExpiring)
+                                        {
+                                            <span class="badge bg-warning text-dark">Expiring</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">OK</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Links</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="/SupplyItem/Create" class="btn btn-outline-primary">
+                        <i class="bi bi-plus-lg"></i> Add Supply Item
+                    </a>
+                    <a href="/User" class="btn btn-outline-info">
+                        <i class="bi bi-people"></i> Manage Users (API)
+                    </a>
+                    <a href="/Resource" class="btn btn-outline-secondary">
+                        <i class="bi bi-collection"></i> View Resources (API)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
